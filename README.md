@@ -1,8 +1,8 @@
 ### **ДомаВкусно**
 
-A lightweight, cozy single-file web app that solves the daily *"What should I cook today?"* question. Save your favorite home recipes and instantly discover what you can make from the ingredients you already have in your kitchen.
+Лёгкое и уютное веб-приложение в одном файле для ответа на вопрос «Что приготовить?». Сохраняйте домашние рецепты и сразу узнавайте, что можно приготовить из продуктов в вашем холодильнике.
 
-**Live Demo:** https://x8lid.github.io/lunch-and-dinner/
+**Запустить в браузере** https://x8lid.github.io/lunch-and-dinner/
 
 ---
 
