@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Обед и Ужин — домашняя кулинарная книга</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ДомаВкусно — домашняя кулинарная книга</title>
   <meta
     name="description"
-    content="Домашняя кулинарная книга: сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
+    content="ДомаВкусно — домашняя кулинарная книга: записывайте, что приготовили сегодня, сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
   />
   <link rel="canonical" href="https://lunch-and-dinner.opendeploy.ru/" />
   <link
@@ -15,15 +15,20 @@
     href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1IDIyIDkwIDc5Ij48cmVjdCB4PSIxNSIgeT0iMjIiIHdpZHRoPSI5MCIgaGVpZ2h0PSI3OSIgcng9IjE4IiBmaWxsPSIjMWUxYTIwIi8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0OCIgcj0iMTYiIGZpbGw9IiNGRjRENkQiLz48Y2lyY2xlIGN4PSI3MiIgY3k9IjQyIiByPSIxOCIgZmlsbD0iI0ZGRDE2NiIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNTYiIHI9IjE0IiBmaWxsPSIjMDZENkEwIi8+PHBhdGggZD0iTTE4IDU4SDEwMkMxMDAgODQgODIgOTggNjAgOThDMzggOTggMjAgODQgMTggNThaIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48L3N2Zz4="
   />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Обед и Ужин" />
+  <meta property="og:site_name" content="ДомаВкусно" />
   <meta property="og:locale" content="ru_RU" />
-  <meta property="og:title" content="Обед и Ужин — домашняя кулинарная книга" />
+  <meta property="og:title" content="ДомаВкусно — домашняя кулинарная книга" />
   <meta
     property="og:description"
-    content="Сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
+    content="ДомаВкусно — домашняя кулинарная книга: записывайте, что приготовили сегодня, сохраняйте любимые блюда с фото и находите рецепты из продуктов, которые уже есть дома."
   />
   <meta property="og:url" content="https://lunch-and-dinner.opendeploy.ru/" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://lunch-and-dinner.opendeploy.ru/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Домашнее блюдо из кулинарной книги «ДомаВкусно»" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lunch-and-dinner.opendeploy.ru/og-cover.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,12 +63,14 @@
 
     * { box-sizing: border-box; }
     body, button, input, select, textarea { font-family: var(--font-ui); }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    /* Быстрые повторные нажатия на мобильных не должны масштабировать страницу */
+    button, a, label, input, textarea { touch-action: manipulation; }
 
     body {
       margin: 0;
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 52px;
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at 18% 8%, rgba(255, 122, 89, 0.08), transparent 36%),
@@ -76,64 +83,104 @@
     .hero-header {
       position: relative;
       background: radial-gradient(circle at 50% 30%, #2c242c 0%, #221d24 55%, #1e1a20 100%);
-      border-bottom: 1px solid rgba(224, 118, 92, 0.35);
-      padding: 20px 20px 22px;
-      text-align: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+      padding: 22px 20px;
+      font-family: var(--font-ui);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-main { min-width: 0; }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 30px;
+    }
+
+    .hero-logo svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: geometricPrecision;
+    }
+
+    .hero-title {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+      color: #f5e9d8;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      max-width: 52ch;
+      margin: 5px 0 0 46px;
+      padding: 0;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     .hero-links {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      flex: 0 0 auto;
       gap: 8px;
-      z-index: 5;
     }
 
     .hero-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.11);
       color: #d6cedc;
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1;
       text-decoration: none;
       backdrop-filter: blur(6px);
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease,
+        border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .hero-link svg {
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
-      transition: transform 0.2s ease, color 0.2s ease;
+      transition: color 0.2s ease;
     }
 
-    .hero-link--gh svg {
-      color: #ffcf8b;
-    }
+    .hero-link--tg svg { color: #2aabee; }
 
-    .hero-link--tg svg {
-      color: #2aabee;
-    }
-
-    .hero-link:hover {
-      transform: translateY(-1px);
-      color: #ffffff;
-    }
-
-    .hero-link--gh:hover {
-      background: rgba(255, 209, 92, 0.12);
-      border-color: rgba(255, 209, 92, 0.45);
-      box-shadow: 0 4px 14px rgba(255, 209, 92, 0.16);
-    }
+    .hero-link:hover { transform: translateY(-1px); }
 
     .hero-link--tg:hover {
       background: rgba(42, 171, 238, 0.14);
@@ -141,133 +188,82 @@
       box-shadow: 0 4px 14px rgba(42, 171, 238, 0.18);
     }
 
-    .hero-logo {
-      width: 48px;
-      height: 42px;
-      margin: 0 auto -3px;
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 3px 10px rgba(255, 180, 100, 0.18));
+    .hero-link--tg:hover svg { color: #2aabee; }
+
+    .hero-link:focus-visible {
+      outline: 2px solid #ffd15c;
+      outline-offset: 2px;
     }
 
-    .hero-logo svg {
-      width: 100%;
-      height: 100%;
-      shape-rendering: geometricPrecision;
-    }
-
-    .hero-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .hero-ornament {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transform: translateY(4.5px);
-    }
-
-    .orn-line {
-      width: 34px;
-      height: 1.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, rgba(255, 209, 92, 0.65));
-      box-shadow: 0 0 6px rgba(255, 209, 92, 0.25);
-    }
-
-    .hero-ornament.right .orn-line {
-      background: linear-gradient(90deg, rgba(255, 209, 92, 0.65), transparent);
-    }
-
-    .orn-dash {
-      width: 10px;
-      height: 0;
-      border-top: 1.5px dashed rgba(255, 209, 92, 0.58);
-      filter: drop-shadow(0 0 3px rgba(255, 209, 92, 0.28));
-    }
-
-    .orn-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: rgba(255, 209, 92, 0.8);
-      box-shadow:
-        0 0 5px rgba(255, 209, 92, 0.5),
-        0 0 10px rgba(255, 168, 76, 0.25);
-    }
-
-    .hero-title {
-      margin: 0;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      line-height: 0.96;
-      background: linear-gradient(90deg, #ffffff 0%, #ffe6c7 55%, #ffcf8b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .hero-subtitle {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0;
-      font-size: 15px;
-      line-height: 1.4;
-      color: #c5becb;
-    }
+    @media (max-width: 660px) {
+      .hero-header { padding: 14px 14px 16px; }
 
-    @media (max-width: 740px) {
-      .hero-links {
-        position: static;
-        justify-content: center;
-        margin-top: 13px;
-      }
-    }
+      .hero-inner { gap: 10px; }
 
-    @media (max-width: 600px) {
-      .hero-header {
-        padding: 16px 14px 18px;
-      }
+      .hero-brand { gap: 10px; }
 
       .hero-logo {
-        width: 40px;
-        height: 35px;
-        margin-bottom: -2px;
+        width: 30px;
+        height: 26px;
       }
 
-      .hero-title-row {
-        gap: 9px;
-        margin-bottom: 7px;
-      }
-
-      .hero-ornament {
-        transform: translateY(3.5px);
-      }
-
-      .orn-line {
-        width: 18px;
-      }
-
-      .orn-dash {
-        width: 7px;
-      }
-
-      .hero-title {
-        font-size: 28px;
-      }
+      .hero-title { font-size: 23px; }
 
       .hero-subtitle {
-        font-size: 13.5px;
-        line-height: 1.38;
+        max-width: 34ch;
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+
+      .hero-links { gap: 6px; }
+
+      .hero-link {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+      }
+
+      .hero-link svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Тап-зона 36×36 при видимом квадрате 34×34 */
+      .hero-link::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .hero-header { padding: 12px 12px 14px; }
+
+      .hero-inner { gap: 8px; }
+
+      .hero-brand { gap: 8px; }
+
+      .hero-title { font-size: 22px; }
+
+      .hero-links { gap: 5px; }
+
+      .hero-link {
+        width: 34px;
+        height: 34px;
       }
     }
 
@@ -289,10 +285,7 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
-    @media (max-width: 660px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-      .tabs .tab-btn:last-child { grid-column: 1 / -1; }
-    }
+    /* Мобильный Tab Bar: стили ниже, после базовых правил .tab-btn */
 
     .tab-btn {
       display: inline-flex;
@@ -332,6 +325,67 @@
       font-weight: 700;
     }
 
+    .tab-text { display: inline-flex; align-items: center; gap: 6px; }
+    .tab-icon { width: 20px; height: 20px; flex: 0 0 auto; opacity: 0.85; }
+    .tab-btn.active .tab-icon { opacity: 1; }
+
+    /* Нижний Tab Bar на мобильных */
+    @media (max-width: 660px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+
+      .container { padding-top: 10px; }
+
+      .tabs {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: 0;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+        background: rgba(20, 24, 34, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+        z-index: 80;
+      }
+
+      .tab-btn {
+        flex-direction: column;
+        gap: 3px;
+        min-height: 52px;
+        padding: 7px 4px;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.15;
+        border-radius: 12px;
+        white-space: nowrap;
+      }
+
+      .tab-btn:hover { background: transparent; }
+
+      .tab-icon { width: 24px; height: 24px; }
+
+      .tab-text { height: 16px; gap: 4px; }
+
+      .tab-count {
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        font-size: 10px;
+      }
+
+      .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 360px) {
+      .tab-btn { padding-left: 2px; padding-right: 2px; }
+    }
+
     .section { display: none; }
     .section.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn {
@@ -348,6 +402,17 @@
       margin-bottom: 16px;
     }
 
+    /* На телефоне карточка идёт во всю ширину экрана: без боковых отступов и рамки */
+    @media (max-width: 660px) {
+      .card {
+        margin-left: -16px;
+        margin-right: -16px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
     h2 {
       margin: 0 0 6px;
       font-family: var(--font-display);
@@ -356,22 +421,60 @@
       color: #ffffff;
     }
 
-    .hint { font-size: 0.9rem; color: var(--muted); margin: 0 0 18px; }
-    .form-group { margin-bottom: 16px; }
+    /* Приветствие с идеей проекта */
+    .welcome {
+      position: relative;
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 122, 89, 0.3);
+      border-left: 3px solid var(--accent);
+      background:
+        linear-gradient(135deg, rgba(255, 122, 89, 0.15) 0%, rgba(236, 100, 117, 0.07) 55%, rgba(255, 255, 255, 0.03) 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .welcome-greeting {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 5px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff3e6;
+    }
+
+    .welcome-greeting .welcome-emoji { font-size: 1.1rem; line-height: 1; }
+
+    .welcome-text {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+    }
+
+    .welcome-text strong {
+      font-weight: 600;
+      color: var(--gold);
+    }
+    .hint { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+    .form-group { margin-bottom: 10px; }
 
     label {
       display: block;
       font-weight: 600;
       font-size: 0.92rem;
-      margin-bottom: 7px;
+      margin-bottom: 3px;
       color: #f1f5f9;
       text-align: left;
     }
 
     .field-subhint {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     input[type="text"], select, textarea {
@@ -387,9 +490,10 @@
     }
 
     textarea {
-      resize: vertical;
-      min-height: 76px;
+      resize: none;
+      min-height: 46px;
       line-height: 1.45;
+      overflow-y: hidden;
     }
 
     input[type="text"]::placeholder, textarea::placeholder { color: #788499; font-weight: 400; }
@@ -401,6 +505,39 @@
 
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
     .chips-wrap:empty { display: none; }
+
+    .selected-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .selected-bar[hidden] { display: none; }
+    .selected-bar-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .selected-bar-label span { color: var(--text-soft); font-weight: 600; }
+
+    .manual-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .manual-add-row input[type="text"] { flex: 1; min-width: 0; }
+    .manual-add-row .btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    @media (max-width: 420px) {
+      .manual-add-row { gap: 6px; }
+      .manual-add-row .btn { padding-left: 12px; padding-right: 12px; font-size: 0.88rem; }
+    }
+
+    .trigger-badge[hidden] { display: none; }
 
     .chip {
       display: inline-flex;
@@ -717,9 +854,14 @@
       flex-direction: column;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .dish-card:hover { transform: translateY(-2px); border-color: #46526b; }
+    .dish-card:hover { transform: translateY(-2px); border-color: #46526b; cursor: pointer; }
     .dish-card.is-fav { border-color: rgba(255, 209, 92, 0.42); }
     .dish-card.is-fav:hover { border-color: rgba(255, 209, 92, 0.65); }
+
+    .dish-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     .dish-media {
       position: relative;
@@ -764,9 +906,9 @@
 
     .dish-kcal { color: var(--gold); }
     .dish-time { color: var(--text-soft); }
-    .dish-servings { color: var(--green); }
+    .dish-servings { color: var(--text-soft); }
 
-    /* Фото слева, параметры блюда справа */
+    /* Панель: фото слева, параметры блюда справа */
     .form-media-row {
       --field-h: 46px;
       --photo-actions-h: var(--field-h);
@@ -774,22 +916,40 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: stretch;
-      gap: 14px;
+      gap: 18px;
       margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.022);
     }
 
     .form-media-row .form-group { margin-bottom: 0; }
 
+    /* Колонка параметров тянется на высоту блока с фото */
+    .form-media-row > .params-block { min-height: 0; }
+    .form-media-row .params-head { align-items: center; min-height: 28px; }
+    .form-media-row .params-grid { flex: 1; }
+
     .form-photo-group {
       display: flex;
       flex-direction: column;
+      gap: 10px;
       min-width: 0;
       min-height: 0;
     }
 
+    /* Заголовок колонки повторяет высоту .params-head, чтобы блоки фото и
+       параметров начинались и заканчивались на одном уровне */
     .form-photo-group > label {
+      display: flex;
+      align-items: center;
       flex: 0 0 auto;
-      margin-bottom: 6px;
+      min-height: 28px;
+      margin-bottom: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     /* Без фото кнопки «Заменить/Удалить» не нужны — не держим под них пустоту */
@@ -833,7 +993,14 @@
     }
 
     .photo-editor-empty-icon {
-      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 1.5rem;
       line-height: 1;
     }
 
@@ -874,118 +1041,160 @@
       line-height: 1;
     }
 
-    .form-fields-col {
-      display: grid;
-      grid-template-rows: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    /* Параметры блюда: строки в одном блоке, подпись слева, значение справа */
+    .params-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       min-width: 0;
     }
 
-    .form-fields-col .form-group {
+    .params-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .params-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .params-grid {
       display: flex;
       flex-direction: column;
-      min-height: 0;
+      min-width: 0;
+      border: 1px solid #2c3445;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.015);
+      overflow: hidden;
     }
 
-    .form-fields-col .form-group label {
+    .param-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1 1 0;
+      min-height: 64px;
+      min-width: 0;
+      padding: 12px 14px;
+      transition: background 0.2s ease;
+    }
+
+    .param-card + .param-card {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .param-card:focus-within {
+      background: rgba(255, 122, 89, 0.05);
+    }
+
+    .param-card-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .param-card-icon {
+      display: block;
       flex: 0 0 auto;
-      margin-bottom: 6px;
+      width: 18px;
+      height: 18px;
     }
 
-    .form-fields-col input[type="text"],
-    .form-fields-col .servings-stepper {
-      flex: 1 1 auto;
-      min-height: var(--field-h);
+    .param-card--kcal .param-card-icon { color: #ff9a6c; }
+    .param-card--time .param-card-icon { color: #6cb8ff; }
+    .param-card--servings .param-card-icon { color: var(--gold); }
+
+    .param-card-head label {
+      margin: 0;
+      min-width: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #f1f5f9;
+      text-align: left;
+      overflow-wrap: break-word;
     }
 
-    .form-fields-col .servings-stepper input[type="text"] {
-      min-height: 0;
-      height: 100%;
+    .param-label-short { display: none; }
+
+    .param-value {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+      width: 46%;
+      min-width: 92px;
+      max-width: 180px;
+    }
+
+    .param-value input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: #232936;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1;
+      text-align: right;
+      color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .param-value input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.14);
+    }
+
+    .param-value input[type="text"]::placeholder {
+      color: #788499;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* Место под единицу измерения: число не наезжает на подпись */
+    .param-card--kcal .param-value input[type="text"] { padding-right: 48px; }
+    .param-card--time .param-value input[type="text"] { padding-right: 44px; }
+
+    .param-unit {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    @media (max-width: 760px) {
+      input[type="text"], select, textarea { font-size: 1rem; }
+      .param-card { padding: 10px 12px; gap: 8px; min-height: 58px; }
+      .param-card-head { gap: 7px; }
+      .param-card-icon { width: 16px; height: 16px; }
+      .param-card-head label { font-size: 0.88rem; }
+      .param-value { width: 42%; min-width: 84px; }
+      .param-value input[type="text"] { height: 42px; font-size: 1rem; }
+      .param-card--kcal .param-value input[type="text"] { padding-right: 44px; }
+      .param-card--time .param-value input[type="text"] { padding-right: 40px; }
+      .param-unit { right: 10px; }
     }
 
     @media (max-width: 560px) {
-      .form-media-row { grid-template-columns: 1fr; gap: 12px; }
-      .form-photo-group .photo-editor-media { min-height: 180px; }
-      .form-fields-col {
-        grid-template-rows: auto;
-        gap: 10px;
-        padding-bottom: 0;
-      }
-      .form-fields-col input[type="text"],
-      .form-fields-col .servings-stepper { min-height: 0; }
-    }
-
-    /* Степпер порций: [ – ] 4 [ + ] */
-    .servings-stepper {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr) 44px;
-      align-items: stretch;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      background: var(--input-bg);
-      overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .servings-stepper:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.16);
-    }
-
-    .servings-stepper input[type="text"] {
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      text-align: center;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 10px 4px;
-      min-width: 0;
-    }
-
-    .servings-stepper input[type="text"]:focus {
-      outline: none;
-      box-shadow: none;
-    }
-
-    .servings-stepper input[type="text"]::placeholder {
-      font-weight: 400;
-      font-size: 0.95rem;
-    }
-
-    .step-btn {
-      border: 0;
-      background: transparent;
-      color: var(--text-soft);
-      font-size: 1.3rem;
-      font-weight: 600;
-      line-height: 1;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: background 0.16s, color 0.16s;
-    }
-
-    .step-btn[data-step="down"] { border-right: 1px solid var(--border-soft); }
-    .step-btn[data-step="up"] { border-left: 1px solid var(--border-soft); }
-
-    .step-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-    }
-
-    .step-btn:active:not(:disabled) {
-      background: var(--green-bg);
-      color: var(--green);
-    }
-
-    .step-btn:disabled {
-      opacity: 0.35;
-      cursor: default;
+      .form-media-row { grid-template-columns: 1fr; gap: 14px; padding: 14px; border-radius: 16px; }
+      .form-photo-group .photo-editor-media { min-height: 140px; }
     }
 
     .dish-status-pill {
@@ -1052,16 +1261,11 @@
       min-width: 0;
     }
 
-    .dish-date {
-      font-size: 0.72rem;
-      color: rgba(154, 166, 184, 0.62);
-      font-weight: 400;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     .dish-desc {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
       margin: 0 0 12px;
       font-size: 0.85rem;
       line-height: 1.45;
@@ -1089,6 +1293,10 @@
     }
 
     .missing-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 6px;
       background: var(--amber-bg);
       border: 1px solid rgba(255, 202, 107, 0.3);
       color: var(--amber);
@@ -1099,6 +1307,17 @@
       margin-bottom: 0;
     }
 
+    .missing-label { color: var(--amber); }
+
+    .missing-ing {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 202, 107, 0.16);
+      color: #ffdb9e;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
     .dish-actions {
       display: inline-flex;
       align-items: center;
@@ -1107,16 +1326,45 @@
     }
 
     .dish-actions .btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
+      min-width: 0;
       padding: 0;
-      border-radius: 9px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .dish-actions .btn svg {
       width: 16px;
       height: 16px;
       display: block;
+    }
+
+    .dish-actions .btn-trash.is-confirming {
+      width: auto;
+      padding: 0 9px;
+      background: var(--danger-bg);
+      border-color: rgba(255, 148, 148, 0.55);
+      color: #ffc2c2;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      animation: deletePulse 1s ease-in-out infinite;
+    }
+
+    .dish-actions .btn-trash.is-confirming:hover {
+      background: rgba(255, 123, 123, 0.24);
+      border-color: rgba(255, 148, 148, 0.7);
+      color: #ffe0e0;
+    }
+
+    @keyframes deletePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 123, 123, 0.32); }
+      50% { box-shadow: 0 0 0 4px rgba(255, 123, 123, 0); }
     }
 
     .btn-edit {
@@ -1129,6 +1377,147 @@
       background: #2f384b;
       color: #ffd15c;
       border-color: rgba(255, 209, 92, 0.4);
+    }
+
+    /* Компактные карточки-строки на телефоне */
+    @media (max-width: 560px) {
+      .dishes-grid { gap: 10px; }
+
+      .dish-card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        min-height: 128px;
+      }
+
+      .dish-card > .dish-img,
+      .dish-card > .dish-media {
+        grid-column: 1;
+        grid-row: 1 / -1;
+        width: 112px;
+        height: 100%;
+        min-height: 128px;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .dish-card > .dish-img { object-fit: cover; }
+
+      .dish-card > .dish-media { position: relative; }
+
+      .dish-card > .dish-media .dish-img {
+        width: 100%;
+        height: 100%;
+        min-height: 128px;
+        object-fit: cover;
+      }
+
+      .dish-media .dish-status-pill {
+        top: 6px;
+        left: 6px;
+        max-width: calc(100% - 12px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transform: none;
+        padding: 3px 7px;
+        font-size: 0.66rem;
+      }
+
+      .dish-meta-bar {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        padding: 8px 12px 0;
+        background: transparent;
+        border-bottom: 0;
+        font-size: 0.7rem;
+        line-height: 1.2;
+      }
+
+      .dish-meta-item { gap: 5px; }
+      .dish-meta-item svg { width: 13px; height: 13px; }
+
+      .dish-body {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+        padding: 3px 12px 10px;
+      }
+
+      .dish-header-row {
+        gap: 6px;
+        margin-bottom: 2px;
+      }
+
+      .dish-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        font-size: 1rem;
+        line-height: 1.25;
+      }
+
+      .dish-desc {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        margin: 0 0 7px;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        white-space: normal;
+      }
+
+      .missing-box {
+        margin-bottom: 7px !important;
+        padding: 5px 8px;
+        font-size: 0.72rem;
+      }
+
+      .dish-footer {
+        gap: 8px;
+        padding-top: 7px;
+      }
+
+      .dish-ings { font-size: 0.72rem; }
+
+      .dish-actions { gap: 5px; }
+
+      .dish-actions .btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+
+      .dish-actions .btn svg {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .dish-card { grid-template-columns: 96px minmax(0, 1fr); }
+
+      .dish-card > .dish-img,
+      .dish-card > .dish-media { width: 96px; }
+
+      .dish-meta-bar {
+        padding: 7px 10px 0;
+        font-size: 0.68rem;
+      }
+
+      .dish-servings { display: none; }
+
+      .dish-body { padding: 2px 10px 8px; }
+
+      .dish-title { font-size: 0.94rem; }
+
+      .dish-ings { display: none; }
+
+      .dish-footer { justify-content: flex-end; }
     }
 
     /* Модальные окна */
@@ -1178,6 +1567,106 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+    }
+
+    /* Полный просмотр рецепта */
+    .view-card { max-width: 620px; }
+
+    .view-photo {
+      display: block;
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      background: radial-gradient(circle at center, #252c3b 0%, #151922 100%);
+    }
+
+    .view-photo-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 170px;
+      font-size: 3rem;
+    }
+
+    .view-meta .dish-meta-bar {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .view-note {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #c7d1df;
+      white-space: pre-line;
+    }
+
+    .view-servings {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 18px;
+      padding: 8px 8px 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.022);
+    }
+
+    .view-servings-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .servings-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .servings-stepper button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid #364054;
+      background: #252c3b;
+      color: #ffffff;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+
+    .servings-stepper button:hover:not(:disabled) {
+      background: #2f384b;
+      border-color: rgba(255, 122, 89, 0.45);
+      color: var(--accent);
+    }
+
+    .servings-stepper button:disabled { opacity: 0.4; cursor: default; }
+
+    .servings-stepper .servings-value {
+      min-width: 36px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .view-section-title {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .modal-header {
@@ -1311,6 +1800,15 @@
       border: 1px dashed var(--border);
     }
 
+    .suggest-placeholder {
+      text-align: center;
+      padding: 26px 18px;
+      margin-top: 14px;
+      color: rgba(163, 175, 191, 0.6);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1353,110 +1851,114 @@
 </head>
 <body>
 
+<noscript>
+  <div style="max-width:640px;margin:24px auto;padding:18px 20px;background:#191e28;border:1px solid #2c3445;border-radius:16px;color:#e2e8f0;font-family:Rubik,system-ui,sans-serif;line-height:1.5;">
+    «ДомаВкусно» — интерактивная кулинарная книга: блюда сохраняются прямо в браузере. Для работы сайта включите JavaScript.
+  </div>
+</noscript>
+
 <header class="hero-header">
-  <div class="hero-logo" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="15 22 90 79" fill="none">
-      <defs>
-        <linearGradient id="g39" x1="20" y1="60" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#48CAE4"/>
-          <stop offset="1" stop-color="#023E8A"/>
-        </linearGradient>
-      </defs>
-      <circle cx="44" cy="48" r="16" fill="#FF4D6D"/>
-      <circle cx="72" cy="42" r="18" fill="#FFD166"/>
-      <circle cx="60" cy="56" r="14" fill="#06D6A0"/>
-      <path d="M18 58H102C100 84 82 98 60 98C38 98 20 84 18 58Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
-    </svg>
-  </div>
+  <div class="hero-inner">
+    <div class="hero-main">
+      <div class="hero-brand">
+        <div class="hero-logo" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="15 22 90 79" fill="none">
+            <defs>
+              <linearGradient id="g39" x1="20" y1="60" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#48CAE4"/>
+                <stop offset="1" stop-color="#023E8A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="44" cy="48" r="16" fill="#FF4D6D"/>
+            <circle cx="72" cy="42" r="18" fill="#FFD166"/>
+            <circle cx="60" cy="56" r="14" fill="#06D6A0"/>
+            <path d="M18 58H102C100 84 82 98 60 98C38 98 20 84 18 58Z" fill="rgba(255,255,255,0.25)" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/>
+          </svg>
+        </div>
 
-  <div class="hero-title-row">
-    <span class="hero-ornament left" aria-hidden="true">
-      <span class="orn-line"></span>
-      <span class="orn-dash"></span>
-      <span class="orn-dot"></span>
-    </span>
+        <h1 class="hero-title">ДомаВкусно</h1>
+      </div>
 
-    <h1 class="hero-title">Обед и Ужин</h1>
+      <p class="hero-subtitle">Что приготовить из того, что уже есть дома</p>
+    </div>
 
-    <span class="hero-ornament right" aria-hidden="true">
-      <span class="orn-dot"></span>
-      <span class="orn-dash"></span>
-      <span class="orn-line"></span>
-    </span>
-  </div>
-
-  <p class="hero-subtitle">
-    Больше никаких вопросов «что приготовить?». Сохраняйте любимые блюда, следите за
-    продуктами в холодильнике и находите рецепты из того, что уже есть дома.
-  </p>
-
-  <div class="hero-links" aria-label="Ссылки автора">
-    <a
-      href="https://github.com/x8lid"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hero-link hero-link--gh"
-      title="GitHub: x8lid"
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-      </svg>
-      <span>GitHub</span>
-    </a>
-
-    <a
-      href="https://t.me/x8lid"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hero-link hero-link--tg"
-      title="Telegram: @x8lid"
-    >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.65-1.88 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .37z"/>
-      </svg>
-      <span>Telegram</span>
-    </a>
+    <nav class="hero-links" aria-label="Ссылки автора">
+      <a
+        href="https://t.me/x8lid"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-link hero-link--tg"
+        aria-label="Telegram"
+        title="Telegram: @x8lid"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.65-1.88 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .37z"/>
+        </svg>
+        <span class="sr-only">Telegram</span>
+      </a>
+    </nav>
   </div>
 </header>
 
+
 <div class="container">
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="add">+ Добавить блюдо</button>
-    <button class="tab-btn" data-tab="suggest">🥕 Что приготовить?</button>
-    <button class="tab-btn" data-tab="book">📖 Мои блюда <span class="tab-count" id="countBadge">0</span></button>
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab-btn active" data-tab="add">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8.4v7.2M8.4 12h7.2" />
+      </svg>
+      <span class="tab-text">Добавить</span>
+    </button>
+    <button class="tab-btn" data-tab="suggest">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 10.5h15" />
+        <path d="M6.5 10.5v5.6a2.4 2.4 0 0 0 2.4 2.4h6.2a2.4 2.4 0 0 0 2.4-2.4v-5.6" />
+        <path d="M9.5 6.8c0-1 .9-1.3.9-2.4M14.5 6.8c0-1 .9-1.3.9-2.4" />
+      </svg>
+      <span class="tab-text">Что готовить</span>
+    </button>
+    <button class="tab-btn" data-tab="book">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 6.8C10.6 5.1 8.5 4.3 6.2 4.3H4.2v13.4h2c2.3 0 4.4.8 5.8 2.4 1.4-1.6 3.5-2.4 5.8-2.4h2V4.3h-2c-2.3 0-4.4.8-5.8 2.5Z" />
+      </svg>
+      <span class="tab-text">Мои блюда <span class="tab-count" id="countBadge">0</span></span>
+    </button>
   </nav>
 
   <!-- ВКЛАДКА 1: ДОБАВИТЬ БЛЮДО -->
   <section id="tab-add" class="section active">
     <div class="card">
-      <h2>Сегодня на кухне</h2>
-      <p class="hint">Соберите свою семейную книгу блюд. Добавляйте так, как готовите их дома.</p>
+      <div class="welcome" id="welcomeBanner">
+        <p class="welcome-greeting">Привет! <span class="welcome-emoji" aria-hidden="true">👋</span></p>
+        <p class="welcome-text">Заполняйте свою книгу блюд — а когда закончатся идеи, вкладка <strong>«Что готовить»</strong> подскажет рецепт из того, что есть дома.</p>
+      </div>
 
       <form id="dishForm">
         <div class="form-group">
           <label for="dishName">Название блюда</label>
           <input type="text" id="dishName" placeholder="Например, домашний плов" />
-          <div class="field-subhint">Название можно не указывать — приложение предложит вариант автоматически.</div>
+          <div class="field-subhint">Необязательно — название подберётся автоматически</div>
         </div>
 
         <div class="form-group">
-          <label for="ingInput">Ингредиенты (выберите из списка или допишите своё)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="ingInput" placeholder="Добавить продукт вручную" />
-            <button type="button" class="btn btn-secondary" id="addIngBtn">Добавить</button>
-          </div>
+          <label for="ingInput">Ингредиенты: выберите или впишите</label>
+          <button type="button" class="sheet-trigger" id="formSheetTrigger">
+            <span>🗒️ Выбрать из списка</span>
+            <span class="trigger-badge" id="formSheetBadge" hidden>0</span>
+          </button>
 
           <div class="chips-wrap" id="selectedIngsWrap" style="margin-top:10px;"></div>
 
-          <button type="button" class="sheet-trigger" id="formSheetTrigger" style="margin-top:10px;">
-            <span>📋 Выбрать продукты из списка</span>
-            <span class="trigger-badge" id="formSheetBadge">0</span>
-          </button>
+          <div class="manual-add-row">
+            <input type="text" id="ingInput" placeholder="Свой ингредиент..." />
+            <button type="button" class="btn btn-secondary" id="addIngBtn">Добавить</button>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="dishNote">Секрет или заметка (по желанию)</label>
-          <textarea id="dishNote" rows="3" placeholder="Например: 2 стакана воды на 1 стакан риса, томить 20 мин"></textarea>
+          <label for="dishNote">Секрет или заметка</label>
+          <textarea id="dishNote" rows="1" placeholder="Например: варить 15 минут на медленном огне"></textarea>
         </div>
 
         <div class="form-media-row">
@@ -1466,8 +1968,8 @@
               <label class="photo-editor-media" id="formPhotoBox" for="dishPhoto">
                 <img id="photoPreview" alt="" />
                 <span class="photo-editor-empty" id="formPhotoEmpty" aria-hidden="true">
-                  <span class="photo-editor-empty-icon">🍲</span>
-                  <span class="photo-editor-empty-text">+ Добавить фото</span>
+                  <span class="photo-editor-empty-icon">📷</span>
+                  <span class="photo-editor-empty-text">Выбрать или сфотографировать</span>
                 </span>
               </label>
               <div class="photo-editor-actions">
@@ -1490,21 +1992,51 @@
             </div>
           </div>
 
-          <div class="form-fields-col">
-            <div class="form-group">
-              <label for="dishKcal">Калорийность, ккал</label>
-              <input type="text" id="dishKcal" inputmode="numeric" placeholder="Например, 410" />
+          <div class="params-block">
+            <div class="params-head">
+              <span class="params-title">Параметры блюда</span>
             </div>
-            <div class="form-group">
-              <label for="dishCookTime">Время, мин</label>
-              <input type="text" id="dishCookTime" inputmode="numeric" placeholder="Например, 50" />
-            </div>
-            <div class="form-group">
-              <label for="dishServings">Порции</label>
-              <div class="servings-stepper">
-                <button type="button" class="step-btn" data-step="down" aria-label="Уменьшить количество порций">−</button>
-                <input type="text" id="dishServings" inputmode="numeric" placeholder="Например, 4" aria-label="Количество порций" />
-                <button type="button" class="step-btn" data-step="up" aria-label="Увеличить количество порций">+</button>
+            <div class="params-grid">
+              <div class="param-card param-card--kcal" data-min="0" data-max="5000" data-step="10">
+                <div class="param-card-head">
+                  <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                  </svg>
+                  <label for="dishKcal"><span class="param-label-full">Ккал/порц</span><span class="param-label-short">Ккал</span></label>
+                </div>
+                <div class="param-value">
+                  <input type="text" id="dishKcal" inputmode="numeric" placeholder="410" />
+                  <span class="param-unit">ккал</span>
+                </div>
+              </div>
+
+              <div class="param-card param-card--time" data-min="0" data-max="1440" data-step="5">
+                <div class="param-card-head">
+                  <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                  <label for="dishCookTime">Время</label>
+                </div>
+                <div class="param-value">
+                  <input type="text" id="dishCookTime" inputmode="numeric" placeholder="50" />
+                  <span class="param-unit">мин</span>
+                </div>
+              </div>
+
+              <div class="param-card param-card--servings" data-min="1" data-max="99" data-step="1">
+                <div class="param-card-head">
+                  <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                    <path d="M7 2v20" />
+                    <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3" />
+                    <path d="M21 15v7" />
+                  </svg>
+                  <label for="dishServings">Порции</label>
+                </div>
+                <div class="param-value">
+                  <input type="text" id="dishServings" inputmode="numeric" placeholder="4" aria-label="Количество порций" />
+                </div>
               </div>
             </div>
           </div>
@@ -1518,18 +2050,23 @@
   <!-- ВКЛАДКА 2: ЧТО ПРИГОТОВИТЬ -->
   <section id="tab-suggest" class="section">
     <div class="card">
-      <h2>Что сейчас есть дома?</h2>
-      <p class="hint">Отметьте продукты, которые есть в холодильнике и шкафу — я подскажу только ваши проверенные блюда.</p>
-
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-        <input type="text" id="fridgeSearch" placeholder="Дописать редкий продукт вручную (через запятую)" style="flex:1; min-width:220px;" />
-        <button type="button" class="btn btn-secondary btn-sm" id="clearFridgeBtn">Сбросить выбор (<span id="fridgeCount">0</span>)</button>
-      </div>
+      <h2>Из чего готовим?</h2>
+      <p class="hint">Отметьте, что есть дома — покажу из ваших любимых блюд.</p>
 
       <button type="button" class="sheet-trigger" id="fridgeSheetTrigger">
-        <span>🛒 Выбрать продукты из списка</span>
-        <span class="trigger-badge" id="fridgeSheetBadge">0</span>
+        <span>🗒️ Выбрать из списка</span>
+        <span class="trigger-badge" id="fridgeSheetBadge" hidden>0</span>
       </button>
+
+      <div class="manual-add-row">
+        <input type="text" id="fridgeSearch" placeholder="Дописать продукт вручную (через запятую)" />
+        <button type="button" class="btn btn-secondary" id="addFridgeBtn">Добавить</button>
+      </div>
+
+      <div class="selected-bar" id="fridgeSelectedBar" hidden>
+        <span class="selected-bar-label">Выбрано продуктов: <span id="fridgeCount">0</span></span>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearFridgeBtn">Очистить</button>
+      </div>
 
       <div class="chips-wrap" id="fridgeSelectedWrap" style="margin-top:10px;"></div>
     </div>
@@ -1567,26 +2104,28 @@
     <form id="editDishForm">
       <div class="form-group">
         <label for="editDishName">Название блюда</label>
-        <input type="text" id="editDishName" placeholder="Оставьте пустым — приложение подберёт само" />
+        <input type="text" id="editDishName" placeholder="Например, домашний плов" />
+        <div class="field-subhint">Необязательно — название подберётся автоматически</div>
       </div>
 
       <div class="form-group">
-        <label for="editIngInput">Ингредиенты</label>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="editIngInput" placeholder="Добавить продукт вручную" />
-          <button type="button" class="btn btn-secondary" id="editAddIngBtn">Добавить</button>
-        </div>
+        <label for="editIngInput">Ингредиенты: выберите или впишите</label>
+        <button type="button" class="sheet-trigger" id="editSheetTrigger">
+          <span>🗒️ Выбрать из списка</span>
+          <span class="trigger-badge" id="editSheetBadge" hidden>0</span>
+        </button>
+
         <div class="chips-wrap" id="editSelectedIngsWrap" style="margin-top:10px;"></div>
 
-        <button type="button" class="sheet-trigger" id="editSheetTrigger" style="margin-top:10px;">
-          <span>📋 Выбрать продукты из списка</span>
-          <span class="trigger-badge" id="editSheetBadge">0</span>
-        </button>
+        <div class="manual-add-row">
+          <input type="text" id="editIngInput" placeholder="Свой ингредиент..." />
+          <button type="button" class="btn btn-secondary" id="editAddIngBtn">Добавить</button>
+        </div>
       </div>
 
       <div class="form-group">
-        <label for="editDishNote">Описание или секрет блюда</label>
-        <textarea id="editDishNote" rows="3" placeholder="Например: 2 стакана воды на 1 стакан риса, томить 20 мин"></textarea>
+        <label for="editDishNote">Секрет или заметка</label>
+        <textarea id="editDishNote" rows="1" placeholder="Например: варить 15 минут на медленном огне"></textarea>
       </div>
 
       <div class="form-media-row">
@@ -1596,8 +2135,8 @@
             <label class="photo-editor-media" id="editPhotoBox" for="editDishPhoto">
               <img id="editPhotoPreview" alt="" />
               <span class="photo-editor-empty" id="editPhotoEmpty" aria-hidden="true">
-                <span class="photo-editor-empty-icon">🍲</span>
-                <span class="photo-editor-empty-text">+ Добавить фото</span>
+                <span class="photo-editor-empty-icon">📷</span>
+                <span class="photo-editor-empty-text">Выбрать или сфотографировать</span>
               </span>
             </label>
             <div class="photo-editor-actions">
@@ -1620,21 +2159,51 @@
           </div>
         </div>
 
-        <div class="form-fields-col">
-          <div class="form-group">
-            <label for="editDishKcal">Калорийность, ккал</label>
-            <input type="text" id="editDishKcal" inputmode="numeric" placeholder="Например, 410" />
+        <div class="params-block">
+          <div class="params-head">
+            <span class="params-title">Параметры блюда</span>
           </div>
-          <div class="form-group">
-            <label for="editDishCookTime">Время, мин</label>
-            <input type="text" id="editDishCookTime" inputmode="numeric" placeholder="Например, 50" />
-          </div>
-          <div class="form-group">
-            <label for="editDishServings">Порции</label>
-            <div class="servings-stepper">
-              <button type="button" class="step-btn" data-step="down" aria-label="Уменьшить количество порций">−</button>
-              <input type="text" id="editDishServings" inputmode="numeric" placeholder="Например, 4" aria-label="Количество порций" />
-              <button type="button" class="step-btn" data-step="up" aria-label="Увеличить количество порций">+</button>
+          <div class="params-grid">
+            <div class="param-card param-card--kcal" data-min="0" data-max="5000" data-step="10">
+              <div class="param-card-head">
+                <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                </svg>
+                <label for="editDishKcal"><span class="param-label-full">Ккал/порц</span><span class="param-label-short">Ккал</span></label>
+              </div>
+              <div class="param-value">
+                <input type="text" id="editDishKcal" inputmode="numeric" placeholder="410" />
+                <span class="param-unit">ккал</span>
+              </div>
+            </div>
+
+            <div class="param-card param-card--time" data-min="0" data-max="1440" data-step="5">
+              <div class="param-card-head">
+                <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <label for="editDishCookTime">Время</label>
+              </div>
+              <div class="param-value">
+                <input type="text" id="editDishCookTime" inputmode="numeric" placeholder="50" />
+                <span class="param-unit">мин</span>
+              </div>
+            </div>
+
+            <div class="param-card param-card--servings" data-min="1" data-max="99" data-step="1">
+              <div class="param-card-head">
+                <svg class="param-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                  <path d="M7 2v20" />
+                  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3" />
+                  <path d="M21 15v7" />
+                </svg>
+                <label for="editDishServings">Порции</label>
+              </div>
+              <div class="param-value">
+                <input type="text" id="editDishServings" inputmode="numeric" placeholder="4" aria-label="Количество порций" />
+              </div>
             </div>
           </div>
         </div>
@@ -1678,6 +2247,34 @@
   </div>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА РЕЦЕПТА -->
+<div class="modal-backdrop" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+  <div class="modal-card view-card">
+    <div class="modal-header">
+      <h2 id="viewTitle">Рецепт</h2>
+      <div class="modal-header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="viewCloseBtn" aria-label="Закрыть">✕</button>
+      </div>
+    </div>
+
+    <div id="viewMedia"></div>
+    <div id="viewMeta" class="view-meta"></div>
+    <p id="viewNote" class="view-note" hidden></p>
+
+    <div class="view-servings">
+      <span class="view-servings-label">Порции</span>
+      <div class="servings-stepper">
+        <button type="button" id="viewServingsMinus" aria-label="Меньше порций">−</button>
+        <span id="viewServingsValue" class="servings-value" aria-live="polite">1</span>
+        <button type="button" id="viewServingsPlus" aria-label="Больше порций">+</button>
+      </div>
+    </div>
+
+    <h3 class="view-section-title">Ингредиенты</h3>
+    <div class="chips-wrap" id="viewIngredients"></div>
+  </div>
+</div>
+
 <!-- МОБИЛЬНАЯ ШТОРКА ВЫБОРА ПРОДУКТОВ (ВАРИАНТ 3) -->
 <div class="sheet-backdrop" id="ingredientSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-box">
@@ -1702,6 +2299,25 @@
   const STORAGE_KEY = 'home_kitchen_dishes_v2';
   const SEED_KEY = 'home_kitchen_seed_v1';
   const DEFAULT_AUTHOR = 'Ваша кухня';
+
+  // Компактные textarea: одна строка по умолчанию и автоувеличение по мере ввода.
+  function autoGrowTextarea(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(el.scrollHeight, 46) + 'px';
+  }
+
+  const autoGrowTextareas = [
+    document.getElementById('dishNote'),
+    document.getElementById('editDishNote')
+  ].filter(Boolean);
+
+  autoGrowTextareas.forEach(el => {
+    autoGrowTextarea(el);
+    el.addEventListener('input', () => autoGrowTextarea(el));
+  });
+
+  window.addEventListener('resize', () => autoGrowTextareas.forEach(autoGrowTextarea));
 
   // Стартовые блюда: добавляются один раз при первом открытии приложения.
   // Фото встроены прямо в файл, поэтому ничего дополнительно подключать не нужно.
@@ -1888,6 +2504,11 @@
   let activeSheetMode = null; // 'form' | 'fridge' | 'edit' | null
   let toastTimer = null;
 
+  let viewDishId = null;
+  let viewServings = 1;
+  const deleteConfirmTimers = new Map();
+  const deleteConfirmPending = new Set();
+
   (function migrateOldDishes() {
     let changed = false;
     dishes.forEach(d => {
@@ -1918,6 +2539,7 @@
   })();
 
   const tabs = document.querySelectorAll('.tab-btn');
+  const tabsNav = document.querySelector('.tabs');
   const sections = document.querySelectorAll('.section');
   const countBadge = document.getElementById('countBadge');
 
@@ -1928,6 +2550,20 @@
       showToast('Память браузера заполнена! Удалите лишние фото.', 'error');
     }
     countBadge.textContent = dishes.length;
+    updateWelcomeBanner();
+  }
+
+  // Баннер-приветствие нужен только новичку: прячем, когда в книге уже 2+ блюда.
+  function updateWelcomeBanner() {
+    const banner = document.getElementById('welcomeBanner');
+    if (!banner) return;
+    banner.style.display = dishes.length >= 2 ? 'none' : '';
+  }
+
+  // Одна блокировка прокрутки на все модальные окна и шторки.
+  function updateBodyLock() {
+    const locked = Boolean(viewDishId || editingDishId || pendingDeleteDishId || activeSheetMode);
+    document.body.style.overflow = locked ? 'hidden' : '';
   }
 
   function escapeHtml(str) {
@@ -2045,6 +2681,15 @@
       document.getElementById('tab-' + target).classList.add('active');
       if (target === 'suggest') renderSuggestTab();
       if (target === 'book') renderBookTab();
+
+      // Не оставляем пользователя в середине предыдущего раздела
+      const container = document.querySelector('.container');
+      const contentTop = container.getBoundingClientRect().top + window.scrollY;
+      const offset = window.innerWidth > 660 ? tabsNav.offsetHeight + 24 : 8;
+      const targetScroll = Math.max(0, contentTop - offset);
+      if (window.scrollY > targetScroll) {
+        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      }
     });
   });
 
@@ -2125,18 +2770,16 @@
     const searchInp = document.getElementById('sheetSearch');
     searchInp.value = '';
     document.getElementById('sheetTitle').textContent =
-      mode === 'fridge' ? 'Что сейчас есть дома?' : 'Выберите продукты';
+      mode === 'fridge' ? 'Из чего готовим?' : 'Выберите продукты';
     renderIngredientSheet();
     document.getElementById('ingredientSheet').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    updateBodyLock();
   }
 
   function closeIngredientSheet() {
     document.getElementById('ingredientSheet').classList.remove('open');
     activeSheetMode = null;
-    if (!editingDishId && !pendingDeleteDishId) {
-      document.body.style.overflow = '';
-    }
+    updateBodyLock();
   }
 
   document.getElementById('formSheetTrigger').addEventListener('click', () => openIngredientSheet('form'));
@@ -2164,7 +2807,9 @@
       };
       wrap.appendChild(chip);
     });
-    document.getElementById('formSheetBadge').textContent = formIngredients.length;
+    const badge = document.getElementById('formSheetBadge');
+    badge.textContent = formIngredients.length;
+    badge.hidden = formIngredients.length === 0;
   }
 
   function addFormIngredient(raw) {
@@ -2211,67 +2856,28 @@
     }
   }
 
-  // Степпер порций: на кухне удобнее нажимать «+»/«−», чем вызывать клавиатуру
-  const SERVINGS_MIN = 1;
-  const SERVINGS_MAX = 99;
-  const servingsSyncers = [];
+  // Поля параметров: ккал, время, порции — только цифры и ограничение диапазона
+  function bindParamCard(card) {
+    if (!card) return;
+    const input = card.querySelector('input[type="text"]');
+    if (!input) return;
 
-  function bindServingsStepper(stepper) {
-    if (!stepper) return;
-    const input = stepper.querySelector('input');
-    const decBtn = stepper.querySelector('[data-step="down"]');
-    const incBtn = stepper.querySelector('[data-step="up"]');
-    if (!input || !decBtn || !incBtn) return;
-
-    const read = () => {
-      const n = parseInt(input.value, 10);
-      return Number.isFinite(n) && n > 0 ? n : null;
-    };
-
-    const sync = () => {
-      const n = read();
-      decBtn.disabled = n !== null && n <= SERVINGS_MIN;
-      incBtn.disabled = n !== null && n >= SERVINGS_MAX;
-    };
-
-    const setValue = (n) => {
-      if (n === null) {
-        input.value = '';
-      } else {
-        input.value = String(Math.min(SERVINGS_MAX, Math.max(SERVINGS_MIN, n)));
-      }
-      sync();
-    };
-
-    decBtn.addEventListener('click', () => {
-      const n = read();
-      setValue(n === null ? SERVINGS_MIN : n - 1);
-    });
-
-    incBtn.addEventListener('click', () => {
-      const n = read();
-      setValue(n === null ? SERVINGS_MIN : n + 1);
-    });
+    const min = Number(card.dataset.min) || 0;
+    const max = Number(card.dataset.max) || 99;
+    const maxDigits = String(max).length;
 
     input.addEventListener('input', () => {
-      input.value = input.value.replace(/\D/g, '').slice(0, 2);
-      sync();
+      input.value = input.value.replace(/\D/g, '').slice(0, maxDigits);
     });
 
     input.addEventListener('blur', () => {
-      if (!input.value) { sync(); return; }
-      setValue(read() ?? SERVINGS_MIN);
+      if (!input.value) return;
+      const n = parseInt(input.value, 10);
+      input.value = String(Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min);
     });
-
-    sync();
-    servingsSyncers.push(sync);
   }
 
-  function refreshServingsSteppers() {
-    servingsSyncers.forEach(sync => sync());
-  }
-
-  document.querySelectorAll('.servings-stepper').forEach(bindServingsStepper);
+  document.querySelectorAll('.param-card').forEach(bindParamCard);
   updateFormPhotoUI();
 
   document.getElementById('dishPhoto').addEventListener('change', async (e) => {
@@ -2320,11 +2926,11 @@
     saveState();
 
     e.target.reset();
+    autoGrowTextarea(document.getElementById('dishNote'));
     formIngredients = [];
     compressedPhotoData = '';
     updateFormPhotoUI();
     renderFormIngredients();
-    refreshServingsSteppers();
 
     showToast(autoNamed
       ? `Назвали блюдо «${newDish.name}» и добавили в ваше меню! ✅`
@@ -2338,7 +2944,9 @@
     selectedFridgeIngs.forEach(normKey => {
       const chip = document.createElement('div');
       chip.className = 'chip removable';
-      chip.innerHTML = `${escapeHtml(getCatalogLabel(normKey))} <span>×</span>`;
+      const label = getCatalogLabel(normKey);
+      const shown = CATALOG_LABELS.has(normKey) ? label : label.charAt(0).toUpperCase() + label.slice(1);
+      chip.innerHTML = `${escapeHtml(shown)} <span>×</span>`;
       chip.onclick = () => {
         selectedFridgeIngs.delete(normKey);
         renderSuggestTab();
@@ -2350,7 +2958,10 @@
   function renderSuggestTab() {
     const count = selectedFridgeIngs.size;
     document.getElementById('fridgeCount').textContent = count;
-    document.getElementById('fridgeSheetBadge').textContent = count;
+    const fridgeBadge = document.getElementById('fridgeSheetBadge');
+    fridgeBadge.textContent = count;
+    fridgeBadge.hidden = count === 0;
+    document.getElementById('fridgeSelectedBar').hidden = count === 0;
     renderFridgeSelectedChips();
     renderSuggestions();
   }
@@ -2375,8 +2986,7 @@
 
   function renderSuggestions() {
     const container = document.getElementById('suggestionsResult');
-    const manualList = splitIngredients(document.getElementById('fridgeSearch').value).map(norm);
-    const available = Array.from(new Set([...selectedFridgeIngs, ...manualList]));
+    const available = Array.from(selectedFridgeIngs);
 
     if (dishes.length === 0) {
       container.innerHTML = `<div class="empty-state">У вас в разделе «Мои блюда» пока пусто. Добавьте 1–2 своих блюда!</div>`;
@@ -2384,7 +2994,7 @@
     }
 
     if (available.length === 0) {
-      container.innerHTML = `<div class="empty-state">Отметьте продукты выше, которые есть у вас дома — и я покажу, что из ваших блюд можно приготовить.</div>`;
+      container.innerHTML = '<div class="suggest-placeholder">Выберите продукты выше, и здесь появятся подходящие рецепты</div>';
       return;
     }
 
@@ -2415,20 +3025,22 @@
     `;
   }
 
-  function renderSuggestionCard({ dish, missing }) {
+  function renderSuggestionCard({ dish, matched, missing }) {
     const isFull = missing.length === 0;
+    const total = dish.ingredients.length;
+    const haveCount = matched.length;
     const imgHtml = dish.photo ? `<img class="dish-img" src="${dish.photo}" alt="${escapeHtml(dish.name)}" />` : `<div class="dish-img">🍽️</div>`;
     return `
       <div class="dish-card ${dish.isFavorite ? 'is-fav' : ''}">
         <div class="dish-media">
           ${imgHtml}
-          <span class="badge dish-status-pill ${isFull ? 'badge-full' : 'badge-part'}">${isFull ? 'Всё есть!' : `Не хватает: ${missing.length}`}</span>
+          <span class="badge dish-status-pill ${isFull ? 'badge-full' : 'badge-part'}" title="Есть ${haveCount} из ${total} продуктов">${isFull ? 'Всё есть!' : `Есть ${haveCount} из ${total}`}</span>
         </div>
         ${renderDishMeta(dish)}
         <div class="dish-body">
           <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
           ${dish.note ? `<p class="dish-desc">${escapeHtml(dish.note)}</p>` : ''}
-          ${!isFull ? `<div class="missing-box" style="margin-bottom:10px;">Докупить: ${missing.map(escapeHtml).join(', ')}</div>` : ''}
+          ${!isFull ? `<div class="missing-box" style="margin-bottom:10px;"><span class="missing-label">Не хватает:</span>${missing.map(name => `<span class="missing-ing">${escapeHtml(name)}</span>`).join('')}</div>` : ''}
           <div class="dish-footer">
             ${renderDishIngredientsLine(dish.ingredients)}
           </div>
@@ -2436,7 +3048,25 @@
       </div>`;
   }
 
-  document.getElementById('fridgeSearch').addEventListener('input', renderSuggestions);
+  function addManualFridgeProducts() {
+    const input = document.getElementById('fridgeSearch');
+    const items = splitIngredients(input.value);
+    if (!items.length) {
+      renderSuggestions();
+      return;
+    }
+    items.forEach(item => selectedFridgeIngs.add(norm(item)));
+    input.value = '';
+    renderSuggestTab();
+  }
+
+  document.getElementById('addFridgeBtn').onclick = addManualFridgeProducts;
+  document.getElementById('fridgeSearch').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addManualFridgeProducts();
+    }
+  });
   document.getElementById('clearFridgeBtn').onclick = () => {
     selectedFridgeIngs.clear();
     document.getElementById('fridgeSearch').value = '';
@@ -2452,6 +3082,21 @@
     renderBookTab();
   });
 
+  const TRASH_ICON_SVG = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="3 6 5 6 21 6" />
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+    </svg>`;
+
+  function clearDeleteConfirmations() {
+    deleteConfirmTimers.forEach(timer => clearTimeout(timer));
+    deleteConfirmTimers.clear();
+    deleteConfirmPending.clear();
+  }
+
   function renderBookTab() {
     const grid = document.getElementById('bookGrid');
     const q = norm(document.getElementById('bookSearch').value);
@@ -2459,6 +3104,8 @@
     if (sortFavoritesFirst) {
       filtered = [...filtered].sort((a, b) => (b.isFavorite ? 1 : 0) - (a.isFavorite ? 1 : 0));
     }
+
+    clearDeleteConfirmations();
 
     if (!filtered.length) {
       grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Пока пусто. Добавьте своё блюдо!</div>`;
@@ -2468,13 +3115,12 @@
     grid.innerHTML = filtered.map(dish => {
       const imgHtml = dish.photo ? `<img class="dish-img" src="${dish.photo}" alt="${escapeHtml(dish.name)}" />` : `<div class="dish-img">🍲</div>`;
       return `
-        <div class="dish-card ${dish.isFavorite ? 'is-fav' : ''}">
+        <div class="dish-card ${dish.isFavorite ? 'is-fav' : ''}" data-id="${dish.id}" role="group" tabindex="0" aria-label="Открыть рецепт «${escapeHtml(dish.name)}»">
           ${imgHtml}
           ${renderDishMeta(dish)}
           <div class="dish-body">
             <div class="dish-header-row">
               <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
-              ${dish.lastCooked ? `<span class="dish-date">${escapeHtml(dish.lastCooked)}</span>` : ''}
             </div>
             ${dish.fromAuthor ? `<div style="font-size:0.82rem; color:var(--accent); margin-bottom:6px; font-weight:600;">Рецепт от: ${escapeHtml(dish.fromAuthor)}</div>` : ''}
             ${dish.note ? `<p class="dish-desc">${escapeHtml(dish.note)}</p>` : ''}
@@ -2507,23 +3153,67 @@
                 <button
                   type="button"
                   class="btn btn-trash"
-                  onclick="askDeleteDish('${dish.id}')"
+                  onclick="onCardDeleteClick('${dish.id}')"
                   aria-label="Удалить блюдо"
                   title="Удалить блюдо"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                    <path d="M10 11v6" />
-                    <path d="M14 11v6" />
-                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                  </svg>
+                  ${TRASH_ICON_SVG}
                 </button>
               </div>
             </div>
           </div>
         </div>`;
     }).join('');
+  }
+
+  // Двухшаговое удаление с карточки: первый клик — подтверждение на 3 секунды.
+  window.onCardDeleteClick = function(id) {
+    const card = document.querySelector(`.dish-card[data-id="${id}"]`);
+    const btn = card ? card.querySelector('.btn-trash') : null;
+    if (!btn) return;
+
+    if (deleteConfirmPending.has(id)) {
+      confirmDeleteFromCard(id);
+      return;
+    }
+
+    deleteConfirmPending.add(id);
+    btn.classList.add('is-confirming');
+    btn.innerHTML = '<span>Удалить?</span>';
+    btn.setAttribute('aria-label', 'Нажмите ещё раз, чтобы удалить блюдо');
+    btn.title = 'Нажмите ещё раз, чтобы удалить';
+
+    const timer = setTimeout(() => {
+      deleteConfirmPending.delete(id);
+      deleteConfirmTimers.delete(id);
+      const cardNow = document.querySelector(`.dish-card[data-id="${id}"]`);
+      const btnNow = cardNow ? cardNow.querySelector('.btn-trash') : null;
+      if (!btnNow) return;
+      btnNow.classList.remove('is-confirming');
+      btnNow.innerHTML = TRASH_ICON_SVG;
+      btnNow.setAttribute('aria-label', 'Удалить блюдо');
+      btnNow.title = 'Удалить блюдо';
+    }, 3000);
+
+    deleteConfirmTimers.set(id, timer);
+  };
+
+  function confirmDeleteFromCard(id) {
+    const dish = dishes.find(d => d.id === id);
+    if (!dish) return;
+    const timer = deleteConfirmTimers.get(id);
+    if (timer) clearTimeout(timer);
+    deleteConfirmTimers.delete(id);
+    deleteConfirmPending.delete(id);
+
+    const deletedName = dish.name;
+    if (editingDishId === id) closeEditModal();
+    if (viewDishId === id) closeDishView();
+    dishes = dishes.filter(x => x.id !== id);
+    saveState();
+    renderBookTab();
+    renderSuggestions();
+    showToast(`Блюдо «${deletedName}» удалено`, 'error');
   }
 
   window.toggleFavorite = function(id) {
@@ -2541,13 +3231,13 @@
     pendingDeleteDishId = id;
     document.getElementById('deleteConfirmText').textContent = `Вы точно хотите удалить блюдо «${dish.name}» из меню?`;
     document.getElementById('deleteConfirmModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    updateBodyLock();
   };
 
   function closeDeleteConfirm() {
     document.getElementById('deleteConfirmModal').classList.remove('open');
     pendingDeleteDishId = null;
-    if (!editingDishId && !activeSheetMode) document.body.style.overflow = '';
+    updateBodyLock();
   }
 
   document.getElementById('confirmNoBtn').onclick = closeDeleteConfirm;
@@ -2585,7 +3275,9 @@
       };
       wrap.appendChild(chip);
     });
-    document.getElementById('editSheetBadge').textContent = editIngredients.length;
+    const badge = document.getElementById('editSheetBadge');
+    badge.textContent = editIngredients.length;
+    badge.hidden = editIngredients.length === 0;
   }
 
   function addEditIngredient(raw) {
@@ -2635,25 +3327,116 @@
 
     updateEditPhotoUI();
     renderEditIngredients();
-    refreshServingsSteppers();
 
     document.getElementById('editModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    updateBodyLock();
+    autoGrowTextarea(document.getElementById('editDishNote'));
   };
 
   window.closeEditModal = function() {
     document.getElementById('editModal').classList.remove('open');
     editingDishId = null;
-    if (!pendingDeleteDishId && !activeSheetMode) document.body.style.overflow = '';
+    updateBodyLock();
   };
 
   document.getElementById('editModal').addEventListener('click', (e) => {
     if (e.target.id === 'editModal') closeEditModal();
   });
 
+  // --- ПРОСМОТР РЕЦЕПТА ---
+  function renderViewMeta(dish) {
+    const kcal = String(dish.kcal || '').trim();
+    const time = String(dish.cookTime || '').trim();
+    const parts = [];
+    if (kcal) {
+      parts.push(`
+        <span class="dish-meta-item dish-kcal">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11 2v10H2a10 10 0 0 0 17.07 7.07L12 12V2h-1zm2 0v8.59l6.07 6.07A9.96 9.96 0 0 0 22 12c0-5.19-3.95-9.45-9-10z"/>
+          </svg>
+          <span>${escapeHtml(kcal)} ккал</span>
+        </span>`);
+    }
+    if (time) {
+      parts.push(`
+        <span class="dish-meta-item dish-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>${escapeHtml(time)} мин</span>
+        </span>`);
+    }
+    return parts.length ? `<div class="dish-meta-bar">${parts.join('')}</div>` : '';
+  }
+
+  function updateViewServings() {
+    document.getElementById('viewServingsValue').textContent = viewServings;
+    document.getElementById('viewServingsMinus').disabled = viewServings <= 1;
+    document.getElementById('viewServingsPlus').disabled = viewServings >= 99;
+  }
+
+  window.openDishView = function(id) {
+    const dish = dishes.find(d => d.id === id);
+    if (!dish) return;
+    viewDishId = id;
+    viewServings = Math.max(1, parseInt(dish.servings, 10) || 1);
+
+    document.getElementById('viewTitle').textContent = dish.name || 'Рецепт';
+    document.getElementById('viewMedia').innerHTML = dish.photo
+      ? `<img class="view-photo" src="${dish.photo}" alt="${escapeHtml(dish.name)}" />`
+      : `<div class="view-photo view-photo-empty" aria-hidden="true">🍽️</div>`;
+    document.getElementById('viewMeta').innerHTML = renderViewMeta(dish);
+
+    const noteEl = document.getElementById('viewNote');
+    noteEl.textContent = dish.note || '';
+    noteEl.hidden = !dish.note;
+
+    document.getElementById('viewIngredients').innerHTML = (dish.ingredients || [])
+      .map(ing => `<span class="chip">${escapeHtml(ing)}</span>`)
+      .join('');
+
+    updateViewServings();
+    document.getElementById('viewModal').classList.add('open');
+    updateBodyLock();
+  };
+
+  window.closeDishView = function() {
+    document.getElementById('viewModal').classList.remove('open');
+    viewDishId = null;
+    updateBodyLock();
+  };
+
+  document.getElementById('viewCloseBtn').onclick = closeDishView;
+  document.getElementById('viewServingsMinus').onclick = () => {
+    if (viewServings > 1) { viewServings -= 1; updateViewServings(); }
+  };
+  document.getElementById('viewServingsPlus').onclick = () => {
+    if (viewServings < 99) { viewServings += 1; updateViewServings(); }
+  };
+  document.getElementById('viewModal').addEventListener('click', (e) => {
+    if (e.target.id === 'viewModal') closeDishView();
+  });
+
+  document.getElementById('bookGrid').addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    const card = e.target.closest('.dish-card');
+    if (card && card.dataset.id) openDishView(card.dataset.id);
+  });
+
+  document.getElementById('bookGrid').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('button')) return;
+    const card = e.target.closest('.dish-card');
+    if (!card || !card.dataset.id) return;
+    e.preventDefault();
+    openDishView(card.dataset.id);
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (activeSheetMode) closeIngredientSheet();
+      else if (viewDishId) closeDishView();
       else if (pendingDeleteDishId) closeDeleteConfirm();
       else if (editingDishId) closeEditModal();
     }
@@ -2721,6 +3504,7 @@
   };
 
   countBadge.textContent = dishes.length;
+  updateWelcomeBanner();
   renderFormIngredients();
 </script>
 </body>
