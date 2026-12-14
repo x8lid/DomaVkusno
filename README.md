@@ -1,45 +1,36 @@
-### **ДомаВкусно**
+### **🍳ДомаВкусно**
 
 Лёгкое и уютное веб-приложение в одном файле для ответа на вопрос «Что приготовить?». Сохраняйте домашние рецепты и сразу узнавайте, что можно приготовить из продуктов в вашем холодильнике.
 
-**Запустить в браузере** https://x8lid.github.io/lunch-and-dinner/
+**Открыть в браузере** https://x8lid.github.io/lunch-and-dinner/
+
+
+## ✨ Возможности
+
+* **Личная книга рецептов:** Сохраняйте проверенные блюда, добавляйте кулинарные секреты, заметки и фотографии (загрузка из галереи или съёмка с камеры).
+* **Умный подбор («Что готовить»):** Отметьте имеющиеся дома ингредиенты — приложение мгновенно покажет, что из вашей коллекции можно приготовить прямо сейчас.
+* **Автогенерация названий:** Оставьте поле названия пустым, и система сама предложит подходящий вариант на основе состава.
+* **Гибкий пересчёт порций и КБЖУ:** Указывайте калорийность (ккал/порция), время готовки и базовое количество порций с динамическим пересчётом при просмотре рецепта.
+* **Удобная навигация:** Фильтруйте рецепты через **«Избранное»**, редактируйте и обновляйте карточки блюд в один клик.
 
 ---
 
-## Features
+## 📖 Как это работает
 
-- **Add Dishes Easily (`+ Добавить блюдо`)**
-  - Pick ingredients from categorized product chips with instant search, or type custom ones manually.
-  - Optional dish title — if left blank, the app automatically generates a fitting dish name based on the ingredients.
-  - Multiline notes for cooking proportions and tips.
-  - Photo upload with automatic client-side image compression.
-
-- **What to Cook? (`🥕 Что приготовить?`)**
-  - Select ingredients currently available at home.
-  - Smart matching with Russian word variations and synonyms (e.g., *картошка / картофель*, *помидоры / томаты*).
-  - Displays ready-to-cook meals (`Всё есть!`) first, followed by almost-ready options showing exactly what needs to be bought (`Докупить`).
-
-- **My Dishes (`📖 Мои блюда`)**
-  - Search dishes by name or ingredient.
-  - Mark favorites with a star (`⭐`) and toggle **«Избранное»** sorting.
-  - Edit any recipe (name, ingredients, note, photo) in a dedicated modal.
-  - Safe deletion with a confirmation dialog.
-
-- **Offline-Ready & Private**
-  - All recipes and photos are stored locally in the browser via `localStorage` — no backend or registration required.
+1. **Пополняйте коллекцию:** Во вкладке **«Добавить»** соберите состав блюда из готового списка ингредиентов или впишите свои, прикрепите фото и параметры готовки.
+2. **Находите идеи за секунды:** Когда не знаете, что приготовить, откройте **«Что готовить»** и выберите продукты из холодильника.
+3. **Готовьте с комфортом:** Откройте карточку блюда и настройте нужное количество порций под себя или компанию.
 
 ---
 
-## Tech Stack
+## 🛠 Стек технологий
 
-- **HTML5**
-- **CSS3** (Custom properties, Grid, Flexbox, responsive layout)
-- **Vanilla JavaScript** (ES6+, `localStorage`, Canvas API for image compression)
-- Zero dependencies, zero build step — runs from a single `index.html` file.
+* **HTML5 / CSS3** — адаптивный интерфейс
+* **JavaScript** — логика фильтрации рецептов, пересчёт порций и работа с данными
 
 ---
 
-## Running Locally
+## 📬 Обратная связь
 
-1. Clone or download this repository.
-2. Open `index.html` in any modern web browser.
+Есть идеи по улучшению проекта или предложения? Пишите в tg @x8lid) или создавайте **Issue** в репозитории.
+
